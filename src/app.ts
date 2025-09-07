@@ -1,13 +1,9 @@
-// import the express application and type definition
 import express, { Express } from "express";
 import { calculatePortfolioPerformance, findLargestHolding, calculateAssetAllocationPercentages, Asset,} from "../src/portfolio/portfolioPerformance";
 
-// initialize the express application
 const app: Express = express();
 app.use(express.json());
 
-// Interface for health check response
-// An interface in TypeScript defines the structure or "shape" of an object.
 interface HealthCheckResponse {
     status: string;
     uptime: number;
@@ -15,7 +11,6 @@ interface HealthCheckResponse {
     version: string;
 }
 
-// respond to GET request at endpoint "/" with message
 app.get("/", (req, res) => {
     res.send("Hello World");
 });
@@ -58,7 +53,6 @@ app.post("/api/v1/portfolio/largest-holding", (req, res) => {
   res.json(largestHolding);
 });
 
-// Asset allocation endpoint
 app.post("/api/v1/portfolio/allocation", (req, res) => {
   const assets: Asset[] = req.body.assets;
   if (!assets) return res.status(400).json({ error: "Please provide assets in the request body" });
