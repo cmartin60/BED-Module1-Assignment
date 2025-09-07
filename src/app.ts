@@ -2,6 +2,7 @@ import express, { Express } from "express";
 import { calculatePortfolioPerformance, findLargestHolding, calculateAssetAllocationPercentages, Asset,} from "../src/portfolio/portfolioPerformance";
 
 const app: Express = express();
+
 app.use(express.json());
 
 interface HealthCheckResponse {
@@ -39,6 +40,7 @@ app.get("/api/v1/portfolio/performance", (req, res) => {
   }
 
   const performance = calculatePortfolioPerformance(initialInvestment, currentValue);
+
   res.json(performance);
 });
 
@@ -50,6 +52,7 @@ app.post("/api/v1/portfolio/largest-holding", (req, res) => {
   }
 
   const largestHolding = findLargestHolding(assets);
+  
   res.json(largestHolding);
 });
 
