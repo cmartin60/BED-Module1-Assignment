@@ -41,24 +41,23 @@ export function calculatePortfolioPerformance(initialInvestment: number, current
     };
 }
 
-// Additional finance functions: Assets
+// Additional functions
 export interface Asset {
   name: string;
   value: number;
 }
 
-//Function 1: Largest holding
+// Function 1: find the largest holding
 export function findLargestHolding(assets: Asset[]): Asset | null {
   if (assets.length === 0) return null;
   return assets.reduce((largest, asset) => (largest.value > asset.value ? largest : asset));
 }
 
-//Function 2: Calculate asset allocation percentages
-export function calculateAssetAllocationPercentages(assets: Asset[]): { [key: string]: number } {
-  const totalValue = assets.reduce((sum, asset) => sum + asset.value, 0);
-  return assets.reduce((percentages, asset) => {
-    percentages[asset.name] = (asset.value / totalValue) * 100;
-    return percentages;
-  }, {} as { [key: string]: number });
-}
-  
+  // Function 2: calculate asset allocation percentages
+  export function calculateAssetAllocationPercentages(assets: Asset[]): { [key: string]: number } {
+    const totalValue = assets.reduce((sum, asset) => sum + asset.value, 0);
+    return assets.reduce((percentages, asset) => {
+      percentages[asset.name] = (asset.value / totalValue) * 100;
+      return percentages;
+    }, {} as { [key: string]: number });
+  }
